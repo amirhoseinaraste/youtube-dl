@@ -13,7 +13,7 @@ from utils.logger import setup_logger
 logger = setup_logger('Bot')
 # init bot
 class TelBot:
-    TOKEN = get_env('TEST_TOKEN')
+    TOKEN = get_env('TOKEN')
     WEBHOOK: str = get_env('WEBHOOK')
     def __init__(self, DB, Queue):
         self.bot = Bot(self.TOKEN)
