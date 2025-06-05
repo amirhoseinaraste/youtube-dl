@@ -9,7 +9,7 @@ services:
       - redis
       - mongo
     env_file:
-      - .env
+      - ./.env
     ports:
       - "8443:8443"
     networks:
