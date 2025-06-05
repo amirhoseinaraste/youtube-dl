@@ -1,0 +1,40 @@
+# import from packages 
+from datetime import datetime
+
+# import from files
+from DB.database import DB
+
+class UserService:
+    def __init__(self, DB : DB):
+        self.user_model = DB.database.get_collection('User')
+
+    def create_user(self, doc):
+        create_user = self.user_model.insert_one(document=doc)
+        User_ID = create_user.inserted_id
+        print(f'created user: {User_ID}')
+
+    def get_all_user(self):
+        get_all = self.user_model.find({})
+        return len(get_all)
+
+    def get_user_by_id(self, id):
+        user = self.user_model.find_one({'telegram_id': id})
+        if user:
+            return user
+        else:
+            return None
+        
+    def update_user(self, update, id):
+        update['updated_at'] = datetime.now()
+        updated_user = self.user_model.update_one({"_id": id}, {'$set': update})
+        print('updated data')
+
+         # if user was'nt updated
+        if updated_user.modified_count == 0:
+            raise Exception('No changes made to the user')
+        
+        return {'message' : 'user updated successfully'}
+            
+                
+
+

@@ -1,0 +1,302 @@
+[2025-06-04 01:36:53] [INFO] => Server thread started ✅
+[2025-06-04 01:36:53] [INFO] => Consumer thread 0 started ✅
+[2025-06-04 01:36:53] [INFO] => Consumer thread 1 started ✅
+[2025-06-04 01:36:53] [INFO] => Consumer thread 2 started ✅
+[2025-06-04 01:36:53] [ERROR] => Consumer 0 stopped with error: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+Traceback (most recent call last):
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/runner.py", line 26, in start_consumer
+    consumer = Consumer()
+               ^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/worker/consumer.py", line 22, in __init__
+    self.producer = QueueProducer()
+                    ^^^^^^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/producer.py", line 20, in __init__
+    self.data_base.ping()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/commands/core.py", line 1212, in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 559, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 565, in _execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 1422, in get_connection
+    connection.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 369, in connect
+    self.on_connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 434, in on_connect
+    auth_response = self.read_response()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 592, in read_response
+    response = self._parser.read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 15, in read_response
+    result = self._read_response(disable_decoding=disable_decoding)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 38, in _read_response
+    raise error
+redis.exceptions.AuthenticationError: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+[2025-06-04 01:36:53] [ERROR] => Consumer 2 stopped with error: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+Traceback (most recent call last):
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/runner.py", line 26, in start_consumer
+    consumer = Consumer()
+               ^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/worker/consumer.py", line 22, in __init__
+    self.producer = QueueProducer()
+                    ^^^^^^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/producer.py", line 20, in __init__
+    self.data_base.ping()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/commands/core.py", line 1212, in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 559, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 565, in _execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 1422, in get_connection
+    connection.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 369, in connect
+    self.on_connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 434, in on_connect
+    auth_response = self.read_response()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 592, in read_response
+    response = self._parser.read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 15, in read_response
+    result = self._read_response(disable_decoding=disable_decoding)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 38, in _read_response
+    raise error
+redis.exceptions.AuthenticationError: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+[2025-06-04 01:36:53] [ERROR] => Consumer 1 stopped with error: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+Traceback (most recent call last):
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/runner.py", line 26, in start_consumer
+    consumer = Consumer()
+               ^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/worker/consumer.py", line 22, in __init__
+    self.producer = QueueProducer()
+                    ^^^^^^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/producer.py", line 20, in __init__
+    self.data_base.ping()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/commands/core.py", line 1212, in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 559, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 565, in _execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 1422, in get_connection
+    connection.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 369, in connect
+    self.on_connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 434, in on_connect
+    auth_response = self.read_response()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 592, in read_response
+    response = self._parser.read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 15, in read_response
+    result = self._read_response(disable_decoding=disable_decoding)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 38, in _read_response
+    raise error
+redis.exceptions.AuthenticationError: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+[2025-06-04 01:36:53] [ERROR] => Server stopped with error: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+Traceback (most recent call last):
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/runner.py", line 18, in start_server
+    srv = Server()
+          ^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/main.py", line 17, in __init__
+    self.server = App().app
+                  ^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/app.py", line 23, in __init__
+    self.queue = QueueProducer()
+                 ^^^^^^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/producer.py", line 20, in __init__
+    self.data_base.ping()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/commands/core.py", line 1212, in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 559, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 565, in _execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 1422, in get_connection
+    connection.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 369, in connect
+    self.on_connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 434, in on_connect
+    auth_response = self.read_response()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 592, in read_response
+    response = self._parser.read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 15, in read_response
+    result = self._read_response(disable_decoding=disable_decoding)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 38, in _read_response
+    raise error
+redis.exceptions.AuthenticationError: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+[2025-06-04 01:37:32] [INFO] => Received shutdown signal… waiting for threads to finish
+[2025-06-04 01:37:37] [INFO] => Server thread started ✅
+[2025-06-04 01:37:37] [INFO] => Consumer thread 0 started ✅
+[2025-06-04 01:37:37] [INFO] => Consumer thread 1 started ✅
+[2025-06-04 01:37:37] [INFO] => Consumer thread 2 started ✅
+[2025-06-04 01:37:37] [ERROR] => Consumer 0 stopped with error: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+Traceback (most recent call last):
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/runner.py", line 26, in start_consumer
+    consumer = Consumer()
+               ^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/worker/consumer.py", line 22, in __init__
+    self.producer = QueueProducer()
+                    ^^^^^^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/producer.py", line 20, in __init__
+    self.data_base.ping()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/commands/core.py", line 1212, in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 559, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 565, in _execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 1422, in get_connection
+    connection.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 369, in connect
+    self.on_connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 434, in on_connect
+    auth_response = self.read_response()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 592, in read_response
+    response = self._parser.read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 15, in read_response
+    result = self._read_response(disable_decoding=disable_decoding)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 38, in _read_response
+    raise error
+redis.exceptions.AuthenticationError: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+[2025-06-04 01:37:37] [ERROR] => Consumer 1 stopped with error: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+Traceback (most recent call last):
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/runner.py", line 26, in start_consumer
+    consumer = Consumer()
+               ^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/worker/consumer.py", line 22, in __init__
+    self.producer = QueueProducer()
+                    ^^^^^^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/producer.py", line 20, in __init__
+    self.data_base.ping()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/commands/core.py", line 1212, in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 559, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 565, in _execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 1422, in get_connection
+    connection.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 369, in connect
+    self.on_connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 434, in on_connect
+    auth_response = self.read_response()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 592, in read_response
+    response = self._parser.read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 15, in read_response
+    result = self._read_response(disable_decoding=disable_decoding)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 38, in _read_response
+    raise error
+redis.exceptions.AuthenticationError: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+[2025-06-04 01:37:37] [ERROR] => Consumer 2 stopped with error: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+Traceback (most recent call last):
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/runner.py", line 26, in start_consumer
+    consumer = Consumer()
+               ^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/worker/consumer.py", line 22, in __init__
+    self.producer = QueueProducer()
+                    ^^^^^^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/producer.py", line 20, in __init__
+    self.data_base.ping()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/commands/core.py", line 1212, in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 559, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 565, in _execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 1422, in get_connection
+    connection.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 369, in connect
+    self.on_connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 434, in on_connect
+    auth_response = self.read_response()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 592, in read_response
+    response = self._parser.read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 15, in read_response
+    result = self._read_response(disable_decoding=disable_decoding)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 38, in _read_response
+    raise error
+redis.exceptions.AuthenticationError: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+[2025-06-04 01:37:37] [ERROR] => Server stopped with error: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+Traceback (most recent call last):
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/runner.py", line 18, in start_server
+    srv = Server()
+          ^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/main.py", line 17, in __init__
+    self.server = App().app
+                  ^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/app.py", line 23, in __init__
+    self.queue = QueueProducer()
+                 ^^^^^^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/producer.py", line 20, in __init__
+    self.data_base.ping()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/commands/core.py", line 1212, in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 559, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 565, in _execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 1422, in get_connection
+    connection.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 369, in connect
+    self.on_connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 434, in on_connect
+    auth_response = self.read_response()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 592, in read_response
+    response = self._parser.read_response(disable_decoding=disable_decoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 15, in read_response
+    result = self._read_response(disable_decoding=disable_decoding)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/_parsers/resp2.py", line 38, in _read_response
+    raise error
+redis.exceptions.AuthenticationError: AUTH <password> called without any password configured for the default user. Are you sure your configuration is correct?
+[2025-06-04 01:37:49] [INFO] => Received shutdown signal… waiting for threads to finish
+[2025-06-04 01:37:53] [INFO] => Server thread started ✅
+[2025-06-04 01:37:53] [INFO] => Consumer thread 0 started ✅
+[2025-06-04 01:37:53] [INFO] => Consumer thread 1 started ✅
+[2025-06-04 01:37:53] [INFO] => Consumer thread 2 started ✅
+[2025-06-04 01:46:00] [INFO] => Received shutdown signal… waiting for threads to finish
+[2025-06-04 01:46:00] [INFO] => Received shutdown signal… waiting for threads to finish

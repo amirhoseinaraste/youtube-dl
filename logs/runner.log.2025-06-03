@@ -1,0 +1,200 @@
+[2025-06-03 20:46:42] [INFO] => Server thread started ✅
+[2025-06-03 20:46:42] [INFO] => Consumer thread 0 started ✅
+[2025-06-03 20:46:42] [INFO] => Consumer thread 1 started ✅
+[2025-06-03 20:46:42] [INFO] => Consumer thread 2 started ✅
+[2025-06-03 20:46:44] [ERROR] => Consumer 1 stopped with error: Error 8 connecting to redis:6379. nodename nor servname provided, or not known.
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 357, in connect
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/retry.py", line 62, in call_with_retry
+    return do()
+           ^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 358, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 698, in _connect
+    for res in socket.getaddrinfo(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/socket.py", line 976, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/runner.py", line 26, in start_consumer
+    consumer = Consumer()
+               ^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/worker/consumer.py", line 22, in __init__
+    self.producer = QueueProducer()
+                    ^^^^^^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/producer.py", line 19, in __init__
+    self.data_base.ping()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/commands/core.py", line 1212, in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 559, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 565, in _execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 1422, in get_connection
+    connection.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 363, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 8 connecting to redis:6379. nodename nor servname provided, or not known.
+[2025-06-03 20:46:44] [ERROR] => Server stopped with error: Error 8 connecting to redis:6379. nodename nor servname provided, or not known.
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 357, in connect
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/retry.py", line 62, in call_with_retry
+    return do()
+           ^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 358, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 698, in _connect
+    for res in socket.getaddrinfo(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/socket.py", line 976, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/runner.py", line 18, in start_server
+    srv = Server()
+          ^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/main.py", line 17, in __init__
+    self.server = App().app
+                  ^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/app.py", line 23, in __init__
+    self.queue = QueueProducer()
+                 ^^^^^^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/producer.py", line 19, in __init__
+    self.data_base.ping()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/commands/core.py", line 1212, in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 559, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 565, in _execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 1422, in get_connection
+    connection.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 363, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 8 connecting to redis:6379. nodename nor servname provided, or not known.
+[2025-06-03 20:46:44] [ERROR] => Consumer 2 stopped with error: Error 8 connecting to redis:6379. nodename nor servname provided, or not known.
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 357, in connect
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/retry.py", line 62, in call_with_retry
+    return do()
+           ^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 358, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 698, in _connect
+    for res in socket.getaddrinfo(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/socket.py", line 976, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/runner.py", line 26, in start_consumer
+    consumer = Consumer()
+               ^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/worker/consumer.py", line 22, in __init__
+    self.producer = QueueProducer()
+                    ^^^^^^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/producer.py", line 19, in __init__
+    self.data_base.ping()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/commands/core.py", line 1212, in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 559, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 565, in _execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 1422, in get_connection
+    connection.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 363, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 8 connecting to redis:6379. nodename nor servname provided, or not known.
+[2025-06-03 20:46:44] [ERROR] => Consumer 0 stopped with error: Error 8 connecting to redis:6379. nodename nor servname provided, or not known.
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 357, in connect
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/retry.py", line 62, in call_with_retry
+    return do()
+           ^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 358, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 698, in _connect
+    for res in socket.getaddrinfo(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/socket.py", line 976, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/runner.py", line 26, in start_consumer
+    consumer = Consumer()
+               ^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/worker/consumer.py", line 22, in __init__
+    self.producer = QueueProducer()
+                    ^^^^^^^^^^^^^^^
+  File "/Users/macbookpro/Documents/work/arsify/insta-dl/src/Queue/producer.py", line 19, in __init__
+    self.data_base.ping()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/commands/core.py", line 1212, in ping
+    return self.execute_command("PING", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 559, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/client.py", line 565, in _execute_command
+    conn = self.connection or pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 1422, in get_connection
+    connection.connect()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/redis/connection.py", line 363, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 8 connecting to redis:6379. nodename nor servname provided, or not known.
+[2025-06-03 20:48:14] [INFO] => Received shutdown signal… waiting for threads to finish
+[2025-06-03 20:49:52] [INFO] => Server thread started ✅
+[2025-06-03 20:49:52] [INFO] => Consumer thread 0 started ✅
+[2025-06-03 20:49:52] [INFO] => Consumer thread 1 started ✅
+[2025-06-03 20:49:52] [INFO] => Consumer thread 2 started ✅
+[2025-06-03 20:52:26] [INFO] => Received shutdown signal… waiting for threads to finish
+[2025-06-03 20:54:04] [INFO] => Server thread started ✅
+[2025-06-03 20:54:04] [INFO] => Consumer thread 0 started ✅
+[2025-06-03 20:54:04] [INFO] => Consumer thread 1 started ✅
+[2025-06-03 20:54:04] [INFO] => Consumer thread 2 started ✅
+[2025-06-03 20:55:14] [INFO] => Received shutdown signal… waiting for threads to finish
+[2025-06-03 20:55:15] [INFO] => Received shutdown signal… waiting for threads to finish
+[2025-06-03 20:55:15] [INFO] => Received shutdown signal… waiting for threads to finish
+[2025-06-03 20:56:45] [INFO] => Server thread started ✅
+[2025-06-03 20:56:45] [INFO] => Consumer thread 0 started ✅
+[2025-06-03 20:56:45] [INFO] => Consumer thread 1 started ✅
+[2025-06-03 20:56:45] [INFO] => Consumer thread 2 started ✅

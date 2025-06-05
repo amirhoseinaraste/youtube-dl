@@ -1,0 +1,32 @@
+# import package
+from aiogram import Bot, Dispatcher
+from aiogram.types import WebhookInfo, FSInputFile
+from aiogram.fsm.storage.memory import MemoryStorage
+
+
+# import files
+from utils.get_env import get_env
+from handlers.handler import Handlers
+from DB.database import DB
+from Queue.producer import QueueProducer
+from utils.logger import setup_logger
+logger = setup_logger('Bot')
+# init bot
+class TelBot:
+    TOKEN = get_env('TEST_TOKEN')
+    WEBHOOK: str = get_env('WEBHOOK')
+    def __init__(self, DB, Queue):
+        self.bot = Bot(self.TOKEN)
+        self.dp = Dispatcher(storage=MemoryStorage()) 
+        self.handler = Handlers(DB, Queue)
+        self.config_handler()
+
+    # set webhook
+    async def set_webhook(self):
+        await self.bot.set_webhook(url=self.WEBHOOK)
+        logger.info('webhook set succsesfully')
+            
+    # config bot handlers 
+    def config_handler(self):
+        self.dp.include_routers(self.handler.router)
+

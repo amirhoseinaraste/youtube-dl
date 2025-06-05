@@ -1,0 +1,8 @@
+aiogram
+fastapi
+uvicorn
+python-dotenv
+pymongo
+mongoengine
+requests
+redis
