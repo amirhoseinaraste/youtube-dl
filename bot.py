@@ -23,7 +23,7 @@ class TelBot:
 
     # set webhook
     async def set_webhook(self):
-        await self.bot.set_webhook(url=self.WEBHOOK, certificate='./YOURPUBLIC.pem')
+        await self.bot.set_webhook(url=self.WEBHOOK, certificate=FSInputFile('./YOURPUBLIC.pem')
         logger.info('webhook set succsesfully')
             
     # config bot handlers 
