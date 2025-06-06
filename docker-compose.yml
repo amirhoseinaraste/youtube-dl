@@ -4,7 +4,7 @@ services:
   bot:
     build: .
     container_name: insta-dl
-    command: python main.py
+    command: python3 main.py
     depends_on:
       - redis
       - mongo
