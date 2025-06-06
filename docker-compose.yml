@@ -5,6 +5,8 @@ services:
     build: .
     container_name: insta-dl
     command: python3 main.py
+    restart: always
+
     depends_on:
       - redis
       - mongo
