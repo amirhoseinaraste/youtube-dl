@@ -15,7 +15,7 @@ logger = setup_logger ("server")
 # run app on the server
 
 class Server:
-    HOST = get_env('HOST_PRODUCTION')
+    HOST = get_env('HOST_DEVELOP')
     PORT = get_env('PORT_PRODUCTION')
     def __init__(self):
 
