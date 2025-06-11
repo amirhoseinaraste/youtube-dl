@@ -7,6 +7,7 @@ from bot import TelBot
 from sender.content_sender import Sender
 import asyncio
 from utils.logger import setup_logger
+from aiogram.types import Update
 logger = setup_logger('Consumer')
 # requeue
 
@@ -22,9 +23,9 @@ class Consumer:
         self.producer = QueueProducer()
         
         self.db = DB(DB_URI, DB_NAME)
-        self.bot = TelBot(self.db, self.producer)
+        self.tel_bot = TelBot(self.db, self.producer)
         self.downloader = Downloader(self.db)
-        self.sender_mudole = Sender(self.bot.bot, self.db)
+        self.sender_mudole = Sender(self.tel_bot.bot, self.db)
 
     async def consume_content(self, count_request=1, delay=2):
         while True:
@@ -37,6 +38,7 @@ class Consumer:
                         batch.append(content_id)
                 if not batch:
                     await asyncio.sleep(delay)
+                    logger.info('batch')
                     continue
                 for content_id in batch:
                     retry_limit = 3 
@@ -61,3 +63,15 @@ class Consumer:
             except Exception as e:
                 print(f"Unexpected error: {e}")
                 await asyncio.sleep(delay)
+    # async def consume_updates(self):
+    #     while True:
+    #         try:
+    #             get_update = self.producer.pop_queue('telegram_updates')
+    #             if get_update:
+    #                 update = Update(**json.loads(get_update))
+    #                 logger.info(f'Processed:{update.update_id}')
+    #                 await self.tel_bot.dp._process_update(self.tel_bot.bot, update)
+
+    #         except Exception as e:
+    #             logger.error(f"Telegram consumer error: {e}")
+    #         await asyncio.sleep(0.1)

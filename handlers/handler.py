@@ -45,3 +45,4 @@ class Handlers:
                 }
 
                 self.user_serviecs.create_user(uesr)
+                await message.answer('خوش آمدید')

@@ -56,6 +56,7 @@ class LinkController:
                 archive_data = founded_content['archive']
                 response = []
                 caption = self.downloader.get_caption(ObjectId(founded_content['_id']))
+                
                 for data in archive_data:
                     if data['type'] == 'photo':
                           media = InputMediaPhoto(media=data['file_id'], caption=caption)

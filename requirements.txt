@@ -6,3 +6,4 @@ pymongo
 mongoengine
 requests
 redis
+gallery-dl

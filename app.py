@@ -9,6 +9,7 @@ from bot import TelBot
 from utils.error_handler import Error_Handler
 from Queue.producer import QueueProducer
 from utils.logger import setup_logger
+import json
 logger = setup_logger('App')
 # init app
 class App:
@@ -35,12 +36,12 @@ class App:
         @self.app.post('/webhook')
         async def webhook_update(request: Request): 
             req = await request.json()
-    
             update = Update(**req)
-            if update:
-                await self.bot.dp._process_update(self.bot.bot ,update)
-                return {'status':'ok'}
-            
+            logger.info(f'Processed:{update.update_id}')
+            await self.bot.dp._process_update(self.bot.bot, update)
+
+            return {'status': 'ok'}
+    
         # when app shutdown
         @self.app.on_event('shutdown')
         async def stop():
