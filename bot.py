@@ -1,6 +1,6 @@
 # import package
 from aiogram import Bot, Dispatcher
-from aiogram.types import WebhookInfo, FSInputFile
+from aiogram.types import FSInputFile
 from aiogram.fsm.storage.memory import MemoryStorage
 
 
@@ -13,21 +13,22 @@ from utils.logger import setup_logger
 logger = setup_logger('Bot')
 # init bot
 class TelBot:
-    TOKEN = get_env('TOKEN')
-    WEBHOOK: str = get_env('WEBHOOK')
+    TOKEN = str(get_env('TEST_TOKEN'))
+    WEBHOOK = str(get_env('TEST_WEBHOOK'))
     def __init__(self, DB, Queue):
-        logger.info(self.TOKEN)
-        self.bot = Bot(self.TOKEN)
+
+        self.bot = Bot(token=self.TOKEN)
         self.dp = Dispatcher(storage=MemoryStorage()) 
         self.handler = Handlers(DB, Queue)
         self.config_handler()
 
     # set webhook
-    async def set_webhook(self):
-        cert = FSInputFile('./cert/YOURPUBLIC.pem')
-        logger.info(cert)
-        logger.info(self.WEBHOOK)
-        webhook_info = await self.bot.set_webhook(url=self.WEBHOOK, certificate= cert)
+    async def webhook(self):
+        # cert = FSInputFile('./cert/YOURPUBLIC.pem')
+        # logger.info(cert)
+        # logger.info(self.WEBHOOK)
+        await self.bot.delete_webhook()
+        webhook_info = await self.bot.set_webhook(url=self.WEBHOOK)
         if webhook_info :
             logger.info('webhook set succsesfully')
         else:

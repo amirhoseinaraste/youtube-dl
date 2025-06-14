@@ -12,7 +12,7 @@ class QueueProducer:
             host=get_env('REDIS_HOST'),
             port=int(get_env('REDIS_PORT')),
             db=int(get_env('REDIS_DB_NUMBER')),
-            password=get_env('REDIS_PASSWORD'),
+            #password=get_env('REDIS_PASSWORD'),
             decode_responses=True
         )
         # make sure redis is up and running
@@ -30,3 +30,4 @@ class QueueProducer:
     def pop_queue(self, queue_name):
         _, message_json = self.data_base.brpop(queue_name)
         return message_json
+ 

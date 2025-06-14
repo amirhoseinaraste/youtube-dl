@@ -13,19 +13,16 @@ logger = setup_logger('Consumer')
 
 # check sission
 
-
-
 class Consumer:
-    def __init__(self):
+    def __init__(self, Queue, DB, BOT):
         DB_URI = get_env('DB_URI_DEVELOP')
         DB_NAME = get_env('DB_NAME')
 
-        self.producer = QueueProducer()
-        
-        self.db = DB(DB_URI, DB_NAME)
-        self.tel_bot = TelBot(self.db, self.producer)
-        self.downloader = Downloader(self.db)
-        self.sender_mudole = Sender(self.tel_bot.bot, self.db)
+        self.producer = Queue
+
+        self.downloader = Downloader(DB)
+        self.sender_mudole = Sender(BOT, DB)
+        logger.info('consumer connected')
 
     async def consume_content(self, count_request=1, delay=2):
         while True:

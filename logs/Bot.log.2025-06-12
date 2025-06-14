@@ -1,0 +1,56 @@
+[2025-06-12 00:00:19] [INFO] => webhook set succsesfully
+[2025-06-12 00:01:18] [INFO] => webhook set succsesfully
+[2025-06-12 00:02:36] [INFO] => webhook set succsesfully
+[2025-06-12 00:05:29] [INFO] => webhook set succsesfully
+[2025-06-12 00:06:05] [INFO] => webhook set succsesfully
+[2025-06-12 00:06:50] [INFO] => webhook set succsesfully
+[2025-06-12 00:07:24] [INFO] => webhook set succsesfully
+[2025-06-12 00:08:11] [INFO] => webhook set succsesfully
+[2025-06-12 00:09:55] [INFO] => webhook set succsesfully
+[2025-06-12 00:13:34] [INFO] => url='https://9759-2a01-4f8-c013-996a-00-1.ngrok-free.app/webhook' has_custom_certificate=False pending_update_count=1047 ip_address='3.124.142.205' last_error_date=datetime.datetime(2025, 6, 11, 20, 43, 32, tzinfo=TzInfo(UTC)) last_error_message='Wrong response from the webhook: 400 Bad Request' last_synchronization_error_date=None max_connections=40 allowed_updates=None
+[2025-06-12 00:13:34] [INFO] => webhook set succsesfully
+[2025-06-12 00:19:23] [INFO] => url='https://9759-2a01-4f8-c013-996a-00-1.ngrok-free.app/webhook' has_custom_certificate=False pending_update_count=1038 ip_address='3.124.142.205' last_error_date=datetime.datetime(2025, 6, 11, 20, 48, 49, tzinfo=TzInfo(UTC)) last_error_message='Wrong response from the webhook: 400 Bad Request' last_synchronization_error_date=None max_connections=40 allowed_updates=None
+[2025-06-12 00:19:23] [INFO] => webhook set succsesfully
+[2025-06-12 00:21:14] [INFO] => url='https://9759-2a01-4f8-c013-996a-00-1.ngrok-free.app/webhook' has_custom_certificate=False pending_update_count=1038 ip_address='3.124.142.205' last_error_date=datetime.datetime(2025, 6, 11, 20, 51, 11, tzinfo=TzInfo(UTC)) last_error_message='Wrong response from the webhook: 400 Bad Request' last_synchronization_error_date=None max_connections=40 allowed_updates=None
+[2025-06-12 00:21:14] [INFO] => webhook set succsesfully
+[2025-06-12 00:23:14] [INFO] => url='https://9759-2a01-4f8-c013-996a-00-1.ngrok-free.app/webhook' has_custom_certificate=False pending_update_count=1037 ip_address='3.124.142.205' last_error_date=datetime.datetime(2025, 6, 11, 20, 53, 13, tzinfo=TzInfo(UTC)) last_error_message='Wrong response from the webhook: 400 Bad Request' last_synchronization_error_date=None max_connections=40 allowed_updates=None
+[2025-06-12 00:23:14] [INFO] => webhook set succsesfully
+[2025-06-12 00:31:44] [INFO] => url='https://9759-2a01-4f8-c013-996a-00-1.ngrok-free.app/webhook' has_custom_certificate=False pending_update_count=1046 ip_address='3.124.142.205' last_error_date=datetime.datetime(2025, 6, 11, 21, 1, 43, tzinfo=TzInfo(UTC)) last_error_message='Wrong response from the webhook: 404 Not Found' last_synchronization_error_date=None max_connections=40 allowed_updates=None
+[2025-06-12 00:31:44] [INFO] => webhook set succsesfully
+[2025-06-12 00:33:32] [INFO] => url='https://9759-2a01-4f8-c013-996a-00-1.ngrok-free.app/webhook' has_custom_certificate=False pending_update_count=1049 ip_address='3.124.142.205' last_error_date=datetime.datetime(2025, 6, 11, 21, 3, 29, tzinfo=TzInfo(UTC)) last_error_message='Wrong response from the webhook: 404 Not Found' last_synchronization_error_date=None max_connections=40 allowed_updates=None
+[2025-06-12 00:33:32] [INFO] => webhook set succsesfully
+[2025-06-12 00:34:24] [INFO] => True
+[2025-06-12 00:34:24] [INFO] => webhook set succsesfully
+[2025-06-12 00:35:11] [INFO] => True
+[2025-06-12 00:35:11] [INFO] => webhook set succsesfully
+[2025-06-12 00:35:46] [INFO] => True
+[2025-06-12 00:35:46] [INFO] => webhook set succsesfully
+[2025-06-12 00:37:01] [INFO] => True
+[2025-06-12 00:37:01] [INFO] => webhook set succsesfully
+[2025-06-12 00:37:34] [INFO] => True
+[2025-06-12 00:37:34] [INFO] => webhook set succsesfully
+[2025-06-12 00:40:44] [INFO] => True
+[2025-06-12 00:40:44] [INFO] => webhook set succsesfully
+[2025-06-12 00:41:14] [INFO] => True
+[2025-06-12 00:41:14] [INFO] => webhook set succsesfully
+[2025-06-12 00:41:57] [INFO] => True
+[2025-06-12 00:41:58] [INFO] => webhook set succsesfully
+[2025-06-12 00:43:10] [INFO] => True
+[2025-06-12 00:43:10] [INFO] => webhook set succsesfully
+[2025-06-12 00:45:27] [INFO] => True
+[2025-06-12 00:45:27] [INFO] => webhook set succsesfully
+[2025-06-12 00:46:42] [INFO] => True
+[2025-06-12 00:46:42] [INFO] => webhook set succsesfully
+[2025-06-12 00:47:14] [INFO] => True
+[2025-06-12 00:47:14] [INFO] => webhook set succsesfully
+[2025-06-12 00:57:28] [INFO] => webhook set succsesfully
+[2025-06-12 00:58:32] [INFO] => webhook set succsesfully
+[2025-06-12 00:59:06] [INFO] => webhook set succsesfully
+[2025-06-12 01:02:09] [INFO] => webhook set succsesfully
+[2025-06-12 01:02:47] [INFO] => webhook set succsesfully
+[2025-06-12 01:03:11] [INFO] => webhook set succsesfully
+[2025-06-12 01:04:03] [INFO] => webhook set succsesfully
+[2025-06-12 01:04:17] [INFO] => webhook set succsesfully
+[2025-06-12 01:05:47] [INFO] => webhook set succsesfully
+[2025-06-12 01:06:08] [INFO] => webhook set succsesfully
+[2025-06-12 01:12:21] [INFO] => webhook set succsesfully
