@@ -18,7 +18,7 @@ logger = setup_logger('App')
 # init app
 class App:
 
-    DB_URI = get_env('DB_URI_DEVELOP')
+    DB_URI = get_env('DB_URI_PRODUCTION')
     DB_NAME = get_env('DB_NAME')
 
     def __init__(self):
@@ -35,11 +35,8 @@ class App:
         async def start_up():
             self.db.connect_to_db()
 
-            self.start_multiple_consumers()
-
             await self.bot.webhook()
             
-
         # config webhook api
         @self.app.post('/webhook')
         async def webhook_update(request: Request): 
@@ -58,22 +55,6 @@ class App:
             # disconnect db
             await self.db.disconnect_db()
 
-    def start_multiple_consumers(self, num_workers=4):
-        def run_consumer_in_thread():
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-            try:
-                loop.run_until_complete(self.consumer.consume_content(count_request=1, delay=2))
-            finally:
-                loop.close()
-
-        for i in range(num_workers):
-            thread = threading.Thread(target=run_consumer_in_thread, daemon=True)
-            thread.start()
-            logger.info(f"Consumer thread {i+1} started")
-    async def run_worker(self):
-        """Placeholder for running consumer directly (optional)."""
-        await self.consumer.consume_content()
     # error handler
     def config_error_handler(self):
         error = Error_Handler()

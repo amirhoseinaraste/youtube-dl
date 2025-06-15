@@ -1,4 +1,4 @@
-from Queue.producer import QueueProducer
+from ..producer import QueueProducer
 from utils.get_env import get_env
 from downloader.instagram_downloader import Downloader
 import json
