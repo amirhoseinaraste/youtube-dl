@@ -17,7 +17,6 @@ services:
       - internal
   worker:
     build: .
-    container_name: worker
     command: python3 main_worker.py
     restart: always
     depends_on:
@@ -25,18 +24,16 @@ services:
       - mongo
     env_file:
       - .env
-    ports:
-      - "5000:5000"
     networks:
       - internal
+    deploy:
+      replicas: 3
 
 
   redis:
     image: redis:alpine
     container_name: redis
     command: [ "redis-server", "--requirepass", "${REDIS_PASSWORD}", "--protected-mode", "yes" ]
-    ports:
-      - "6379:6379"
     volumes:
       - redis_data:/data
     networks:
@@ -45,8 +42,6 @@ services:
   mongo:
     image: mongo:latest
     container_name: mongo
-    ports:
-      - "27017:27017"
     volumes:
       - mongo_data:/data/db
     networks:

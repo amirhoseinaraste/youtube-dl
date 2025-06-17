@@ -8,21 +8,23 @@ from sender.content_sender import Sender
 import asyncio
 from utils.logger import setup_logger
 from aiogram.types import Update
+
 logger = setup_logger('Consumer')
+
 # requeue
+
 
 # check sission
 
 class Consumer:
     def __init__(self, Queue, DB, BOT):
-        DB_URI = get_env('DB_URI_DEVELOP')
-        DB_NAME = get_env('DB_NAME')
 
         self.producer = Queue
 
         self.downloader = Downloader(DB)
         self.sender_mudole = Sender(BOT, DB)
         logger.info('consumer connected')
+
 
     async def consume_content(self, count_request=1, delay=2):
         while True:
@@ -60,6 +62,38 @@ class Consumer:
             except Exception as e:
                 print(f"Unexpected error: {e}")
                 await asyncio.sleep(delay)
+
+    # async def consume_updates(self):
+    #     while True:
+    #         try:
+    #             get_update = self.producer.pop_queue('telegram_updates')
+    #             if get_update:
+    #                 update = Update(**json.loads(get_update))
+    #                 logger.info(f'Processed:{update.update_id}')
+    #                 await self.tel_bot.dp._process_update(self.tel_bot.bot, update)
+
+    #         except Exception as e:
+    #             logger.error(f"Telegram consumer error: {e}")
+    #         await asyncio.sleep(0.1)
+from Queue.producer import QueueProducer
+from utils.get_env import get_env
+from downloader.instagram_downloader import Downloader
+import json
+from DB.database import DB
+from bot import TelBot
+from sender.content_sender import Sender
+import asyncio
+from utils.logger import setup_logger
+from aiogram.types import Update
+logger = setup_logger('Consumer')
+# requeue
+
+# check sission
+
+
+
+
+
     # async def consume_updates(self):
     #     while True:
     #         try:

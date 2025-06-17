@@ -3,7 +3,7 @@ from fastapi import FastAPI, Request
 from aiogram.types import Update
 import asyncio
 import threading
-
+import json
 # import files
 from utils.get_env import get_env
 from DB.database import DB
@@ -12,7 +12,8 @@ from utils.error_handler import Error_Handler
 from Queue.producer import QueueProducer
 from Queue.worker.consumer import Consumer
 from utils.logger import setup_logger
-import json
+
+
 logger = setup_logger('App')
 
 # init app
@@ -28,7 +29,8 @@ class App:
         self.queue = QueueProducer()
         self.bot = TelBot(self.db, self.queue)
         self.consumer = Consumer(self.queue, self.db, self.bot.bot)
-    
+        
+
         logger.info("FastAPI app is starting")
         # when app start runnig
         @self.app.on_event('startup')
@@ -36,6 +38,8 @@ class App:
             self.db.connect_to_db()
 
             await self.bot.webhook()
+
+
             
         # config webhook api
         @self.app.post('/webhook')
@@ -43,8 +47,7 @@ class App:
             req = await request.json()
             update = Update(**req)
             if update:
-                logger.info(f'Processed:{update.update_id}')
-                await self.bot.dp._process_update(self.bot.bot, update)
+                await self.bot.update_data(update)
 
             return {'status': 'ok'}
     
@@ -54,7 +57,9 @@ class App:
 
             # disconnect db
             await self.db.disconnect_db()
-
+    # # config router
+    # def config_router(self):
+    #     self.app.include_router(WebhookRouter().router)
     # error handler
     def config_error_handler(self):
         error = Error_Handler()

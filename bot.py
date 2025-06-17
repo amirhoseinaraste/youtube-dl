@@ -11,6 +11,7 @@ from DB.database import DB
 from Queue.producer import QueueProducer
 from utils.logger import setup_logger
 logger = setup_logger('Bot')
+
 # init bot
 class TelBot:
     TOKEN = str(get_env('TEST_TOKEN'))
@@ -21,6 +22,10 @@ class TelBot:
         self.dp = Dispatcher(storage=MemoryStorage()) 
         self.handler = Handlers(DB, Queue)
         self.config_handler()
+
+    async def update_data(self, data):
+        logger.info(f'Processed:{data.update_id}')
+        await self.dp._process_update(self.bot, update=data)
 
     # set webhook
     async def webhook(self):
