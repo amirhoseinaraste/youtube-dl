@@ -3,6 +3,8 @@ from datetime import datetime
 
 # import from files
 from DB.database import DB
+from utils.logger import setup_logger
+logger = setup_logger('uesr service')
 
 class UserService:
     def __init__(self, DB : DB):
@@ -14,8 +16,8 @@ class UserService:
         print(f'created user: {User_ID}')
 
     def get_all_user(self):
-        get_all = self.user_model.find({})
-        return len(get_all)
+        users = self.user_model.count_documents({})
+        return users
 
     def get_user_by_id(self, id):
         user = self.user_model.find_one({'telegram_id': id})
