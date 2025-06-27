@@ -15,5 +15,6 @@ class Content(Document):
     state = StringField(required=True, default='pending')
     archive = ListField(EmbeddedDocumentField(Archive), default=list)
     sender = ListField(LazyReferenceField("User", required=True))
+    caption = StringField(default='')
     created_at = DateTimeField(default=datetime.now)
     updated_at = DateTimeField(default=datetime.now)

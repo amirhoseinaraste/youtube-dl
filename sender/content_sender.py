@@ -69,7 +69,7 @@ class Sender:
                             'type': 'video'
                         })
                 
-                self.link_service.update_content({'archive':archive_schema}, ObjectId(id))
+                self.link_service.update_content({'archive':archive_schema, 'caption': caption}, ObjectId(id))
 
         except Exception as e :
             print(e)

@@ -52,25 +52,24 @@ class LinkController:
             # check db and find content
             founded_content = self.service.get_content("link", msg.text)
             
-            if founded_content:
-                archive_data = founded_content['archive']
-                response = []
-                caption = self.downloader.get_caption(ObjectId(founded_content['_id']))
-                
-                for data in archive_data:
-                    if data['type'] == 'photo':
-                          media = InputMediaPhoto(media=data['file_id'], caption=caption)
-                          response.append(media)
-                    if data['type'] == 'video':
-                          media = InputMediaVideo(media=data['file_id'],caption=caption)
-                          response.append(media)
-                await msg.bot.send_media_group(chat_id=msg.from_user.id, media= response)
-
-                #send_from_archive = await msg.bot.forward_messages(msg.from_user.id, from_chat_id='@rapking_archive1', message_ids=archive_id, protect_content=True)
-                print(response)
+            if founded_content['state'] == 'downloaded':
+                await self.archive(founded_content, msg)
                 return
             # add to db
-
+            if type == "Avatar":
+                username = msg.text.split('@')[1]
+                link_avatar = f["https://instagram.com/{username}/avatar"]
+                content: Content =  {
+                        "message_id": str(msg.message_id),
+                        "link": link_avatar,
+                        "type":  type,
+                        "path": '',
+                        "state": 'pending',
+                        "sender" :  msg.from_user.id,
+                        "created_at" : datetime.now().isoformat()
+                }
+                self.service.create_content(content)
+                return content
             content: Content =  {
                 "message_id": str(msg.message_id),
                 "link": msg.text,
@@ -98,6 +97,22 @@ class LinkController:
             if content:
                 await msg.answer(f'Downloading {type}')
                 await self.send_queue(content)
+    async def archive(self, content, msg: Message):
+            archive_data = content['archive']
+            response = []
+            caption = content['caption']
+
+            for data in archive_data:
+                if data['type'] == 'photo':
+                      media = InputMediaPhoto(media=data['file_id'], caption=caption)
+                      response.append(media)
+                if data['type'] == 'video':
+                      media = InputMediaVideo(media=data['file_id'],caption=caption)
+                      response.append(media)
+            await msg.bot.send_media_group(chat_id=msg.from_user.id, media= response)
+            #send_from_archive = await msg.bot.forward_messages(msg.from_user.id, from_chat_id='@rapking_archive1', message_ids=archive_id, protect_content=True)
+
+            return
     
 
 

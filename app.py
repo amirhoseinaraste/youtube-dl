@@ -1,7 +1,7 @@
 # import package
 from fastapi import FastAPI, Request
 from aiogram.types import Update
-from router.router import Router
+
 
 # import files
 from utils.get_env import get_env
@@ -10,6 +10,7 @@ from bot import TelBot
 from utils.error_handler import Error_Handler
 from Queue.producer import QueueProducer
 from Queue.worker.consumer import Consumer
+from router.router import Router
 from utils.logger import setup_logger
 
 
@@ -62,6 +63,8 @@ class App:
 
             # disconnect db
             await self.db.disconnect_db()
+         # init error handler
+        self.config_error_handler()
     # config router
     def config_router(self):
         logger.info('config router...')
