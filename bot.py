@@ -14,8 +14,8 @@ logger = setup_logger('Bot')
 
 # init bot
 class TelBot:
-    TOKEN = str(get_env('TEST_TOKEN'))
-    WEBHOOK = str(get_env('TEST_WEBHOOK'))
+    TOKEN = str(get_env('TOKEN'))
+    WEBHOOK = str(get_env('WEBHOOK'))
     def __init__(self, DB, Queue):
 
         self.bot = Bot(token=self.TOKEN)
@@ -29,11 +29,11 @@ class TelBot:
 
     # set webhook
     async def webhook(self):
-        # cert = FSInputFile('./cert/YOURPUBLIC.pem')
-        # logger.info(cert)
-        # logger.info(self.WEBHOOK)
+        cert = FSInputFile('./cert/YOURPUBLIC.pem')
+        
+        
         await self.bot.delete_webhook()
-        webhook_info = await self.bot.set_webhook(url=self.WEBHOOK)
+        webhook_info = await self.bot.set_webhook(url=self.WEBHOOK, certificate= cert)
         if webhook_info :
             logger.info('webhook set succsesfully')
         else:

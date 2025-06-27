@@ -46,7 +46,7 @@ class Sender:
 
                 await self.update.send_media_group(chat_id=content['sender'], media=media_group)
 
-                archive_messages = await self.update.send_media_group(chat_id='@ududidtest1', media=media_group)
+                archive_messages = await self.update.send_media_group(chat_id='@rapking_archive1', media=media_group)
 
 
 

@@ -22,7 +22,7 @@ class LinkController:
         self.downloader = Downloader(DB)
         self.queue_producer = Queue
 
-    async def add_content_contoler(self, msg: Message, type)-> Content:
+    async def add_content_contoler(self, msg: Message, type):
         try:
             # check rate limit
             now = datetime.now()
@@ -52,13 +52,15 @@ class LinkController:
             # check db and find content
             founded_content = self.service.get_content("link", msg.text)
             
-            if founded_content['state'] == 'downloaded':
+            
+            if founded_content and founded_content['state']== 'downloaded':
+                print(founded_content)
                 await self.archive(founded_content, msg)
                 return
             # add to db
             if type == "Avatar":
                 username = msg.text.split('@')[1]
-                link_avatar = f["https://instagram.com/{username}/avatar"]
+                link_avatar = f"https://instagram.com/{username}/avatar"
                 content: Content =  {
                         "message_id": str(msg.message_id),
                         "link": link_avatar,
@@ -74,13 +76,12 @@ class LinkController:
                 "message_id": str(msg.message_id),
                 "link": msg.text,
                 "type":  type,
-                "path": '',
                 "state": 'pending',
                 "sender" :  msg.from_user.id,
                 "created_at" : datetime.now().isoformat()
             }
             self.service.create_content(content)
-            
+
             return content
         except Exception as e:
             await msg.answer(str(e))
@@ -98,10 +99,15 @@ class LinkController:
                 await msg.answer(f'Downloading {type}')
                 await self.send_queue(content)
     async def archive(self, content, msg: Message):
+            if not content['archive']:
+                print(content['_id'])
+                self.service.delete_content(content['_id'])
+                await msg.answer('لطفا مجددا لینک محتوا را ارسال کنید...')
+                return
+            
             archive_data = content['archive']
             response = []
             caption = content['caption']
-
             for data in archive_data:
                 if data['type'] == 'photo':
                       media = InputMediaPhoto(media=data['file_id'], caption=caption)
@@ -111,9 +117,8 @@ class LinkController:
                       response.append(media)
             await msg.bot.send_media_group(chat_id=msg.from_user.id, media= response)
             #send_from_archive = await msg.bot.forward_messages(msg.from_user.id, from_chat_id='@rapking_archive1', message_ids=archive_id, protect_content=True)
-
             return
-    
+
 
 
 
