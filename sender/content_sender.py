@@ -4,14 +4,18 @@ from link.link_service import LinkService
 from bson import ObjectId
 from aiogram.types import FSInputFile, InputMediaVideo, InputMediaPhoto
 from downloader.instagram_downloader import Downloader
+from utils.get_env import get_env
+
 
 import os
 class Sender:
+    ARCHIVE = get_env('CHANNEL_ARCHIVE_ID_TEST')
     def __init__(self, Bot: TelBot, DB: DB):
         self.update = Bot
 
         self.link_service = LinkService(DB)
         self.downloader =  Downloader(DB)
+
 
     async def send_content(self, id):
 

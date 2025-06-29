@@ -1,7 +1,7 @@
 
 # mport from packages
 import uvicorn
-import asyncio
+
 # import from files
 from app import App
 from utils.get_env import get_env
