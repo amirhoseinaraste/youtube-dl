@@ -7,7 +7,7 @@ from downloader.instagram_downloader import Downloader
 from utils.get_env import get_env
 
 
-import os
+
 class Sender:
     ARCHIVE = get_env('CHANNEL_ARCHIVE_ID_TEST')
     def __init__(self, Bot: TelBot, DB: DB):

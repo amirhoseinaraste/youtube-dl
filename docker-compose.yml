@@ -46,20 +46,22 @@ services:
     networks:
       - internal
 
+
   nginx:
-    image: nginx:alpine
+    image: nginx:latest
     container_name: nginx
-    ports:
-      - "8443:8443"
-      - "443:443"
     volumes:
-      - /root/insta-dl/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-      - /root/insta-dl/cert/YOURPUBLIC.pem:/certs/YOURPUBLIC.pem:ro
-      - /root/insta-dl/cert/YOURPRIVATE.key:/certs/YOURPRIVATE.key:ro
+      - ./nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf
+      - ./cert/YOURPUBLIC.pem:/cert/YOURPUBLIC.pem:ro
+      - ./cert/YOURPRIVATE.key:/cert/YOURPRIVATE.key:ro
+    ports:
+      - "443:443"
+      - "80:80"
     depends_on:
       - bot
     networks:
       - internal
+
 
 volumes:
   redis_data:

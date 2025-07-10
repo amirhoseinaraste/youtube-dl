@@ -33,7 +33,7 @@ class TelBot:
         
         
         await self.bot.delete_webhook()
-        webhook_info = await self.bot.set_webhook(url=self.WEBHOOK)
+        webhook_info = await self.bot.set_webhook(url=self.WEBHOOK, certificate=cert)
         if webhook_info :
             logger.info('webhook set succsesfully')
         else:

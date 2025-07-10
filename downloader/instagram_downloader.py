@@ -85,7 +85,7 @@ class Downloader:
     def get_cookie(self):
                 
         # send request to api and take cookies
-        response = requests.get('http://116.202.103.156:8443/api/cookies/online')
+        response = requests.get('https://ef3zmpqkbb47.contigolibre.com/api/cookies/online', verify=False)
 
         # check response status
         if response.status_code == 200:
