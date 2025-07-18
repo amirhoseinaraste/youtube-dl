@@ -3,4 +3,4 @@
 *.pyo
 /venv
 /gallery-dl
-/certs
+/cert
