@@ -10,12 +10,12 @@ from datetime import datetime
 
 # init Handler
 class Handlers:
-    def __init__(self, DB, Queue):
+    def __init__(self, DB, Queue, BOT):
         # main router
         self.router = Router()
 
         # init all handlers
-        self.link_handler = LinkHandler(DB, Queue)
+        self.link_handler = LinkHandler(DB, Queue, BOT) 
 
         self.router.include_router(self.link_handler.router)
 

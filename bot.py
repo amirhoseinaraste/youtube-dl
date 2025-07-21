@@ -14,13 +14,13 @@ logger = setup_logger('Bot')
 
 # init bot
 class TelBot:
-    TOKEN = str(get_env('TOKEN'))
-    WEBHOOK = str(get_env('WEBHOOK'))
+    TOKEN = str(get_env('TEST_TOKEN'))
+    WEBHOOK = str(get_env('TEST_WEBHOOK'))
     def __init__(self, DB, Queue):
 
         self.bot = Bot(token=self.TOKEN)
         self.dp = Dispatcher(storage=MemoryStorage()) 
-        self.handler = Handlers(DB, Queue)
+        self.handler = Handlers(DB, Queue, self.bot)
         self.config_handler()
 
     async def update_data(self, data):
@@ -33,7 +33,7 @@ class TelBot:
         
         
         await self.bot.delete_webhook()
-        webhook_info = await self.bot.set_webhook(url=self.WEBHOOK, certificate=cert)
+        webhook_info = await self.bot.set_webhook(url=self.WEBHOOK)
         if webhook_info :
             logger.info('webhook set succsesfully')
         else:
