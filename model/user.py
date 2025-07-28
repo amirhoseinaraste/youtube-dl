@@ -8,5 +8,6 @@ class User(Document):
     created_at = DateTimeField(default=datetime.now)
     updated_at = DateTimeField(default=datetime.now)
     content = ListField(LazyReferenceField('Content', requrired = True))
+    last_activity = DateTimeField(default=datetime.now)
     link_timestamps = ListField(DateTimeField(), default=list)
 

@@ -7,6 +7,10 @@ from aiogram.types import Message
 from link.link_handler import LinkHandler
 from user.user_service import UserService
 from datetime import datetime
+import requests
+import json
+from utils.logger import setup_logger
+logger = setup_logger('Handler')
 
 # init Handler
 class Handlers:
@@ -33,6 +37,7 @@ class Handlers:
 
             # find user 
             find_user = self.user_serviecs.get_user_by_id(message.from_user.id)
+            logger.info(find_user)
             if find_user == None:
                 # user model 
                 uesr = {
@@ -45,4 +50,10 @@ class Handlers:
                 }
 
                 self.user_serviecs.create_user(uesr)
+            response = requests.get('https://ef3zmpqkbb47.contigolibre.com/api/text/start', verify=False)
+            if response.status_code == 200 :
+                text = response.json()
+                logger.info(text) 
+                await message.answer(str(text['data']))
+            else:
                 await message.answer('خوش آمدید')

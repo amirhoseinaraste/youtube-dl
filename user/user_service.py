@@ -1,6 +1,5 @@
 # import from packages 
-from datetime import datetime
-
+from datetime import datetime, timedelta
 
 
 # import from files
@@ -28,16 +27,26 @@ class UserService:
         else:
             return None
         
+    def get_active_user(self, day):
+
+        time = datetime.utcnow() - timedelta(days=int(day))
+
+        active_users_count = self.user_model.distinct("_id", {
+            "last_activity": {"$gte": time}
+        })
+        logger.info(active_users_count)
+        return len(active_users_count)
+
     def update_user(self, update, id):
         update['updated_at'] = datetime.now()
-        updated_user = self.user_model.update_one({"_id": id}, {'$set': update})
-        print('updated data')
+
+        updated_user = self.user_model.update_one({'_id': id}, {'$set': update})
 
          # if user was'nt updated
         if updated_user.modified_count == 0:
             raise Exception('No changes made to the user')
         
-        return {'message' : 'user updated successfully'}
+        return 
             
                 
 

@@ -12,7 +12,8 @@ from datetime import datetime, timedelta
 from json import dumps
 from bson import ObjectId
 from aiogram.types import FSInputFile, InputMediaVideo, InputMediaPhoto
-
+from utils.logger import setup_logger
+logger = setup_logger('link_controller')
 
 
 class LinkController:
@@ -28,7 +29,7 @@ class LinkController:
             now = datetime.now()
             user = self.user_service.get_user_by_id(msg.from_user.id)
             if not user:
-                 raise Exception('شما هنوز عضو بات ما نشدید, لطفا برای شروع و ثبت نام بر روی /start ضربه بزنید.')
+                raise Exception('شما هنوز عضو بات ما نشدید, لطفا برای شروع و ثبت نام بر روی /start ضربه بزنید.')
 
             link_times = user['link_timestamps'] or []
 
@@ -47,8 +48,8 @@ class LinkController:
             
             link_times.append(now)
             
-            self.user_service.update_user({'link_timestamps': link_times}, ObjectId(user['_id']))
-
+            self.user_service.update_user({'link_timestamps': link_times, 'last_activity': datetime.now()}, ObjectId(user['_id']))
+            
             # check db and find content
             founded_content = self.service.get_content("link", msg.text)
             
