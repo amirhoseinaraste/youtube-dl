@@ -62,7 +62,7 @@ class App:
         async def stop():
 
             # disconnect db
-            await self.db.disconnect_db()
+            self.db.disconnect_db()
          # init error handler
         self.config_error_handler()
     # config router

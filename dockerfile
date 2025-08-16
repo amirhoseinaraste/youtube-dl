@@ -1,6 +1,10 @@
-# Doclerfile
+# Dockerfile
 FROM python:3.10
 
+# نصب ffmpeg
+RUN apt-get update && apt-get install -y \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
 

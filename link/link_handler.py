@@ -1,25 +1,24 @@
 # import from files
 from link.link_controller import LinkController
-from validation.instagram_link_validataion import  instagram_link_validator
+from validation.instagram_link_validataion import  youtube_link_validator
 from channel.channel_controller import Channel_Controller
 # import from packages
 from aiogram import Router, F
 from aiogram.filters import Command
 from aiogram.types import Message, CallbackQuery
+from utils.logger import setup_logger
+
+logger = setup_logger('link_handler')
 
 class LinkHandler:
     PATTERN = [      
-            r"instagram\.com/p/([A-Za-z0-9-_]+)/?",
-            r"instagram\.com/p/([A-Za-z0-9-_]+)/?.*",
-            r"^@([a-zA-Z0-9_\.]+)$",
-            r"(https?:\/\/)?(www\.)?(instagram\.com\/(reel)\/[a-zA-Z0-9-_]+)",
-            r"(https?:\/\/)?(www\.)?(instagram\.com\/stories\/highlights\/[0-9]+\/)",
-            r"(https?:\/\/)?(www\.)?(instagram\.com\/stories\/[a-zA-Z0-9-_]+)",
-            r"^https:\/\/www\.instagram\.com\/s\/([A-Za-z0-9_=]+)\?story_media_id=[A-Za-z0-9_]+&igsh=[A-Za-z0-9_=]+$",
-            r"^https:\/\/www\.instagram\.com\/stories\/([A-Za-z0-9_]+)\/([0-9]+)\?utm_source=ig_story_item_share&igsh=[A-Za-z0-9_=]+$"
-            r"https:\/\/www\.instagram\.com\/p\/[a-zA-Z0-9-_]+\/?.*",
-            r"^https:\/\/www\.instagram\.com\/p\/([A-Za-z0-9_-]+)\/\?igsh=[A-Za-z0-9_=]+$",
-            r"https:\/\/www\.instagram\.com\/p\/[a-zA-Z0-9-_]+\/\?([a-zA-Z0-9-_]+=[a-zA-Z0-9-_]+&?)*$"
+            # پترن‌های زیر برای شناسایی لینک‌های یوتیوب شورت و یوتیوب موزیک هستند
+            r"(https?:\/\/)?(www\.)?(youtube\.com\/shorts\/[a-zA-Z0-9_-]+)",
+            r"(https?:\/\/)?(www\.)?(youtu\.be\/[a-zA-Z0-9_-]+)",
+            r"(https?:\/\/)?(music\.youtube\.com\/watch\?v=[a-zA-Z0-9_-]+)",
+            r"(https?:\/\/)?(www\.)?(youtube\.com\/watch\?v=[a-zA-Z0-9_-]+)&list=RD[a-zA-Z0-9_-]+",  # پلی‌لیست موزیک
+            r"(https?:\/\/)?(www\.)?(youtube\.com\/playlist\?list=[a-zA-Z0-9_-]+)",  # پلی‌لیست موزیک
+
         ]
     def __init__(self, DB, Queue, BOT):
 
@@ -39,7 +38,8 @@ class LinkHandler:
             channel = await self.channel_controller.is_member(message.from_user.id, message)
             if channel == True:
                 # validation link
-                type_link = instagram_link_validator(message.text)
+                type_link = youtube_link_validator(message.text)
+                logger.info(type_link)
                 if type_link == False: 
                     await message.answer('لینک ارسالی نا معتبر است یا به هر دلیلی قابل پاسخگویی نیست!')
                     return

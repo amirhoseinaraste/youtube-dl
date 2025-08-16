@@ -1,5 +1,5 @@
 
-# mport from packages
+# import from packages
 import uvicorn
 import asyncio
 # import from files

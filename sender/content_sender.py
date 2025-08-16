@@ -3,10 +3,13 @@ from DB.database import DB
 from link.link_service import LinkService
 from bson import ObjectId
 from aiogram.types import FSInputFile, InputMediaVideo, InputMediaPhoto
-from downloader.instagram_downloader import Downloader
+from downloader.youtube_downloader import Downloader
 from utils.get_env import get_env
+from utils.logger import setup_logger
 
+from aiogram.types import InputMediaAudio, FSInputFile
 
+logger = setup_logger('sender')
 
 class Sender:
     ARCHIVE = get_env('CHANNEL_ARCHIVE_ID_TEST')
@@ -29,6 +32,7 @@ class Sender:
 
             # if content exist 
             files = content['path']
+            logger.info(f"📂 Files to send: {files}")
 
             # send file
             post = []
@@ -43,7 +47,10 @@ class Sender:
                     photo = FSInputFile(file)
                     media = InputMediaPhoto(media= photo, caption = caption_to_use)
                     post.append(media)
-
+                elif file.endswith(".mp3"):
+                    audio = FSInputFile(file)
+                    media = InputMediaAudio(media= audio, caption= caption_to_use)
+                    post.append(media)  
 
             for i in range(0, len(post), 10):
                 media_group = post[i:i + 10]
@@ -51,7 +58,6 @@ class Sender:
                 await self.update.send_media_group(chat_id=content['sender'], media=media_group)
 
                 archive_messages = await self.update.send_media_group(chat_id='@rapking_archive1', media=media_group)
-
 
 
                 archive_schema = []
@@ -72,8 +78,16 @@ class Sender:
                             'file_unique_id': data.file_unique_id,
                             'type': 'video'
                         })
+                    elif msg.audio:
+                        data = msg.audio
+                        archive_schema.append({
+                            'message_id': msg.message_id,
+                            'file_id': data.file_id,
+                            'file_unique_id': data.file_unique_id,
+                            'type': 'audio'
+                        })
                 
-                self.link_service.update_content({'archive':archive_schema, 'caption': caption}, ObjectId(id))
+                self.link_service.update_content({'archive':archive_schema, 'caption': caption, 'state': 'downloaded'}, ObjectId(id))
 
         except Exception as e :
             print(e)

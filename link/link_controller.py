@@ -1,6 +1,6 @@
 # import from files
 from link.link_service import LinkService
-from downloader.instagram_downloader import Downloader
+from downloader.youtube_downloader import Downloader
 from DB.database import DB
 from model.content import Content
 from Queue.producer import QueueProducer
@@ -58,28 +58,19 @@ class LinkController:
                 print(founded_content)
                 await self.archive(founded_content, msg)
                 return
+            if founded_content and founded_content['state']== 'pending':
+                await msg.answer('محتوا در حال دانلود است...')
+                return
             # add to db
-            if type == "Avatar":
-                username = msg.text.split('@')[1]
-                link_avatar = f"https://instagram.com/{username}/avatar"
-                content: Content =  {
-                        "message_id": str(msg.message_id),
-                        "link": link_avatar,
-                        "type":  type,
-                        "path": '',
-                        "state": 'pending',
-                        "sender" :  msg.from_user.id,
-                        "created_at" : datetime.now().isoformat()
-                }
-                self.service.create_content(content)
-                return content
+
             content: Content =  {
                 "message_id": str(msg.message_id),
                 "link": msg.text,
                 "type":  type,
                 "state": 'pending',
                 "sender" :  msg.from_user.id,
-                "created_at" : datetime.now().isoformat()
+                "created_at" : datetime.now().isoformat(),
+                "archive": []
             }
             self.service.create_content(content)
 
